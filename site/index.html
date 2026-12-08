@@ -1,0 +1,397 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>DoorMaster — замеры дверей без бумажек</title>
+<meta name="description" content="DoorMaster — приложение для замерщиков межкомнатных дверей: замеры в миллиметрах, схемы открывания, фото, PDF-отчёты, заявки и монтажи в одном приложении.">
+<link rel="icon" type="image/png" href="assets/app-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Unbounded:wght@500;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg: oklch(0.21 0.02 70);
+  --bg-2: oklch(0.26 0.025 70);
+  --card: oklch(0.30 0.03 72);
+  --line: oklch(0.40 0.03 72);
+  --text: oklch(0.95 0.015 85);
+  --muted: oklch(0.78 0.02 80);
+  --accent: oklch(0.62 0.19 258);
+  --accent-hover: oklch(0.68 0.18 258);
+  --accent-ink: oklch(0.98 0.01 258);
+  --gold: oklch(0.80 0.14 90);
+  --radius: 16px;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+@media (prefers-reduced-motion: reduce){ html{scroll-behavior:auto} *{transition:none!important;animation:none!important} }
+body{
+  background:var(--bg);
+  color:var(--text);
+  font-family:'Manrope',system-ui,sans-serif;
+  font-size:16px;
+  line-height:1.65;
+  min-height:100dvh;
+}
+h1,h2,h3{font-family:'Unbounded','Manrope',sans-serif;line-height:1.2;font-weight:700}
+img{max-width:100%;display:block}
+a{color:var(--accent);text-decoration:none}
+a:hover{color:var(--accent-hover)}
+:focus-visible{outline:3px solid var(--gold);outline-offset:2px;border-radius:4px}
+.wrap{max-width:1080px;margin:0 auto;padding:0 20px}
+section{padding:56px 0}
+section[id]{scroll-margin-top:72px}
+
+/* ruler divider */
+.ruler{
+  height:14px;
+  background-image:repeating-linear-gradient(90deg, var(--gold) 0 2px, transparent 2px 12px);
+  background-size:120px 8px;
+  background-repeat:repeat-x;
+  background-position:0 0;
+  opacity:.5;
+  border:0;
+  margin:0;
+}
+.ruler::after{content:"";display:block;height:6px}
+
+/* header */
+header{
+  position:sticky;top:0;z-index:10;
+  background:color-mix(in oklch, var(--bg) 88%, transparent);
+  backdrop-filter:blur(10px);
+  border-bottom:1px solid var(--line);
+}
+.nav{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 0}
+.brand{display:flex;align-items:center;gap:10px;color:var(--text);font-weight:800;font-size:17px}
+.brand img{width:34px;height:34px;border-radius:8px}
+.nav-links{display:flex;gap:18px;align-items:center;flex-wrap:wrap}
+.nav-links a{color:var(--muted);font-weight:600;font-size:14px}
+.nav-links a:hover{color:var(--text)}
+.btn{
+  display:inline-flex;align-items:center;gap:10px;
+  background:var(--accent);color:var(--accent-ink);
+  font-weight:700;font-size:16px;
+  padding:14px 26px;border-radius:12px;border:0;cursor:pointer;
+  transition:background .15s ease-out, transform .15s ease-out;
+  min-height:48px;
+}
+.btn:hover{background:var(--accent-hover);color:var(--accent-ink);transform:translateY(-1px)}
+.btn:active{transform:translateY(0)}
+.btn.small{padding:9px 16px;font-size:14px;min-height:44px}
+.btn.ghost{background:transparent;border:2px solid var(--line);color:var(--text)}
+.btn.ghost:hover{border-color:var(--accent);color:var(--text);background:transparent}
+.btn svg{width:20px;height:20px;flex:none}
+
+/* hero */
+.hero{padding:64px 0 48px}
+.hero-grid{display:grid;grid-template-columns:1.2fr .8fr;gap:44px;align-items:center}
+.hero h1{font-size:clamp(26px,4.4vw,44px);margin:14px 0 16px}
+.hero h1 .accent{color:var(--gold)}
+.kicker{display:inline-block;color:var(--gold);font-weight:700;font-size:13px;letter-spacing:.12em;text-transform:uppercase}
+.hero p.lead{color:var(--muted);font-size:18px;max-width:34em;margin-bottom:28px}
+.hero-actions{display:flex;gap:14px;flex-wrap:wrap}
+.hero-card{
+  background:var(--bg-2);border:1px solid var(--line);border-radius:24px;
+  padding:36px 28px;text-align:center;
+}
+.hero-card img{width:150px;margin:0 auto 18px;border-radius:32px;box-shadow:0 14px 40px oklch(0 0 0 / .45)}
+.hero-card .ver{color:var(--muted);font-size:14px;margin-top:8px}
+.hero-card strong{font-family:'Unbounded';font-size:19px}
+
+/* features */
+.section-title{font-size:clamp(21px,3vw,30px);margin-bottom:8px}
+.section-sub{color:var(--muted);margin-bottom:30px;max-width:44em}
+.features{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.feat{
+  background:var(--card);border:1px solid var(--line);border-radius:var(--radius);
+  padding:18px 18px 16px;display:flex;gap:14px;align-items:flex-start;
+}
+.feat svg{width:24px;height:24px;flex:none;color:var(--gold);margin-top:3px}
+.feat b{display:block;margin-bottom:2px}
+.feat span{color:var(--muted);font-size:14px}
+
+/* audiences */
+.aud{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.aud-card{background:var(--bg-2);border:1px solid var(--line);border-radius:var(--radius);padding:24px 20px}
+.aud-card h3{font-size:17px;margin-bottom:10px}
+.aud-card p{color:var(--muted);font-size:15px}
+
+/* tariffs */
+.tariffs{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+.tar{
+  background:var(--card);border:1px solid var(--line);border-radius:var(--radius);
+  padding:24px 20px;display:flex;flex-direction:column;gap:8px;position:relative;
+}
+.tar.pop{border:2px solid var(--gold)}
+.tar .badge{
+  position:absolute;top:-13px;left:20px;
+  background:var(--gold);color:oklch(0.25 0.03 70);
+  font-size:12px;font-weight:800;padding:4px 12px;border-radius:20px;
+  letter-spacing:.05em;text-transform:uppercase;
+}
+.tar h3{font-size:19px}
+.tar .price{font-family:'Unbounded';font-size:26px;font-weight:700}
+.tar .price small{font-family:'Manrope';font-size:14px;color:var(--muted);font-weight:600}
+.tar .year{color:var(--gold);font-size:14px;font-weight:700}
+.tar p{color:var(--muted);font-size:14px}
+.tariff-note{margin-top:22px;color:var(--muted);font-size:15px;background:var(--bg-2);border:1px dashed var(--line);border-radius:12px;padding:16px 18px}
+.tariff-note b{color:var(--text)}
+
+/* support */
+.support-box{
+  background:var(--bg-2);border:1px solid var(--line);border-radius:24px;
+  padding:36px 28px;display:flex;gap:24px;align-items:center;justify-content:space-between;flex-wrap:wrap;
+}
+.support-box h2{font-size:22px;margin-bottom:6px}
+.support-box p{color:var(--muted);max-width:36em}
+
+/* footer */
+footer{border-top:1px solid var(--line);padding:40px 0 56px;color:var(--muted);font-size:14px}
+footer .cols{display:grid;grid-template-columns:1fr 1fr;gap:28px;margin-bottom:26px}
+details{border:1px solid var(--line);border-radius:12px;background:var(--bg-2);margin-bottom:10px}
+summary{
+  cursor:pointer;padding:14px 16px;font-weight:700;color:var(--text);font-size:15px;
+  list-style:none;display:flex;justify-content:space-between;align-items:center;min-height:48px;
+}
+summary::after{content:"+";color:var(--gold);font-size:20px;font-weight:700}
+details[open] summary::after{content:"–"}
+details .body{padding:0 16px 16px;color:var(--muted)}
+details .body p{margin-bottom:10px}
+.requisites{line-height:1.9}
+footer .bottom{color:oklch(0.60 0.02 75);font-size:13px}
+
+@media (max-width: 860px){
+  .hero-grid{grid-template-columns:1fr}
+  .features,.aud{grid-template-columns:1fr 1fr}
+  .tariffs{grid-template-columns:1fr 1fr}
+  footer .cols{grid-template-columns:1fr}
+}
+@media (max-width: 540px){
+  .features,.aud,.tariffs{grid-template-columns:1fr}
+  .nav-links a:not(.btn){display:none}
+  section{padding:40px 0}
+}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap nav">
+    <a class="brand" href="#top" aria-label="DoorMaster — на главную">
+      <img src="assets/app-icon.png" alt="Логотип DoorMaster">
+      DoorMaster
+    </a>
+    <nav class="nav-links" aria-label="Разделы страницы">
+      <a href="#features">Возможности</a>
+      <a href="#tariffs">Тарифы</a>
+      <a href="#support" class="hide-m">Поддержка</a>
+      <a class="btn small" data-apk-link href="https://github.com/vitklassic/DoorMaster-releases/releases/latest/download/DoorMaster-latest.apk" target="_blank" rel="noopener">Скачать</a>
+    </nav>
+  </div>
+</header>
+
+<main id="top">
+
+  <!-- 1. ШАПКА -->
+  <section class="hero">
+    <div class="wrap hero-grid">
+      <div>
+        <span class="kicker">Приложение для замерщиков дверей</span>
+        <h1>Замеры дверей <span class="accent">без бумажек</span></h1>
+        <p class="lead">Для компаний, продающих межкомнатные двери, и для частных замерщиков. Заявки, замеры, схемы, фото и PDF-отчёты — в одном приложении на телефоне и компьютере.</p>
+        <div class="hero-actions">
+          <a class="btn" data-apk-link href="https://github.com/vitklassic/DoorMaster-releases/releases/latest/download/DoorMaster-latest.apk" target="_blank" rel="noopener">
+            <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 3a1 1 0 0 1 1 1v9.6l3.3-3.3a1 1 0 1 1 1.4 1.4l-5 5a1 1 0 0 1-1.4 0l-5-5a1 1 0 0 1 1.4-1.4L11 13.6V4a1 1 0 0 1 1-1ZM5 19a1 1 0 0 1 1-1h12a1 1 0 1 1 0 2H6a1 1 0 0 1-1-1Z"/></svg>
+            Скачать для Android
+          </a>
+          <a class="btn ghost" href="https://vitklassic.github.io/" target="_blank" rel="noopener">Открыть веб-версию</a>
+          <a class="btn ghost" href="#tariffs">Смотреть тарифы</a>
+        </div>
+      </div>
+      <div class="hero-card">
+        <img src="assets/app-icon.png" alt="Иконка приложения DoorMaster">
+        <strong>DoorMaster</strong>
+        <div class="ver">Версия <span data-app-version>1.0.8</span> · Android и компьютер · триал 14 дней бесплатно</div>
+      </div>
+    </div>
+  </section>
+
+  <hr class="ruler" aria-hidden="true">
+
+  <!-- 2. ЧТО УМЕЕТ -->
+  <section id="features">
+    <div class="wrap">
+      <h2 class="section-title">Что умеет DoorMaster</h2>
+      <p class="section-sub">Всё, что раньше было в блокнотах, мессенджерах и Excel, — теперь в одном месте.</p>
+      <div class="features">
+        <div class="feat"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M3 17 17 3l4 4L7 21l-4-4Z"/><path d="m8 12 1.5 1.5M11 9l1.5 1.5M14 6l1.5 1.5"/></svg><div><b>Замер в миллиметрах</b><span>Пошаговый мастер с подсказками на каждом шаге</span></div></div>
+        <div class="feat"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><rect x="5" y="3" width="14" height="18" rx="1"/><circle cx="15" cy="12" r="1.2" fill="currentColor" stroke="none"/></svg><div><b>Схема открывания</b><span>Тап по углам схемы — без чертежей и линеек</span></div></div>
+        <div class="feat"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 8h3l2-2.5h6L17 8h3v11H4V8Z"/><circle cx="12" cy="13" r="3.2"/></svg><div><b>Фотофиксация</b><span>Фото проёмов попадают сразу в отчёт</span></div></div>
+        <div class="feat"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3h8l4 4v14H6V3Z"/><path d="M14 3v4h4M9 12h6M9 16h6"/></svg><div><b>PDF-отчёт со схемами</b><span>Красивый документ клиенту в руки — одним тапом</span></div></div>
+        <div class="feat"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="8" cy="8" r="3"/><circle cx="16.5" cy="16.5" r="3"/><path d="M8 11v3a3 3 0 0 0 3 3h2.5"/></svg><div><b>Заявки и пул</b><span>Менеджер создаёт заявку — монтажник берёт её в работу</span></div></div>
+        <div class="feat"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 8h10l-3-3M17 16H7l3 3"/></svg><div><b>Передача замеров</b><span>Возврат на перемер, доработка копиями, история изменений</span></div></div>
+        <div class="feat"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a8 8 0 0 1-8 8H4l2-3a8 8 0 1 1 15-5Z"/></svg><div><b>Сообщения в компании</b><span>Обсуждение замера прямо в его карточке</span></div></div>
+        <div class="feat"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 10 12 4l8 6v10H4V10Z"/><path d="M10 20v-6h4v6"/></svg><div><b>Несколько магазинов</b><span>Одна компания — несколько магазинов, инвайт-коды сотрудникам</span></div></div>
+        <div class="feat"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-7-5.5-7-11a7 7 0 0 1 14 0c0 5.5-7 11-7 11Z"/><circle cx="12" cy="10" r="2.6"/></svg><div><b>GPS-точка и маршрут</b><span>Монтажник едет к проёму по навигатору одним тапом</span></div></div>
+        <div class="feat"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><rect x="3" y="6" width="18" height="13" rx="2"/><path d="M3 10h18M7 15h4"/></svg><div><b>Подписка от $5/мес</b><span>Для частного мастера; для компаний — от $20/мес</span></div></div>
+      </div>
+    </div>
+  </section>
+
+  <hr class="ruler" aria-hidden="true">
+
+  <!-- 3. КОМУ ПОДХОДИТ -->
+  <section id="who">
+    <div class="wrap">
+      <h2 class="section-title">Три пути в DoorMaster</h2>
+      <p class="section-sub">Регистрация занимает пару минут. У всех новых — триал 14 дней со всеми функциями.</p>
+      <div class="aud">
+        <div class="aud-card">
+          <h3>Компания</h3>
+          <p>«Создать компанию» → название, имя, телефон → готово. Сотрудников добавляете инвайт-кодом из настроек.</p>
+        </div>
+        <div class="aud-card">
+          <h3>Сотрудник</h3>
+          <p>Получите инвайт-код у директора → «Вступить по коду» на экране входа → вы в компании и видите заявки.</p>
+        </div>
+        <div class="aud-card">
+          <h3>Частный мастер</h3>
+          <p>Только свои замеры и PDF для клиентов, без магазинов и сотрудников. Триал 14 дней, потом $5/мес.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <hr class="ruler" aria-hidden="true">
+
+  <!-- 4. ТАРИФЫ -->
+  <section id="tariffs">
+    <div class="wrap">
+      <h2 class="section-title">Сколько стоит DoorMaster</h2>
+      <p class="section-sub">Годовая оплата = 10 месяцев, 2 месяца в подарок.</p>
+      <div class="tariffs">
+        <div class="tar">
+          <h3>Соло</h3>
+          <div class="price">$5<small> /мес</small></div>
+          <div class="year">$50 /год</div>
+          <p>Частный мастер: свои замеры + PDF для клиентов</p>
+        </div>
+        <div class="tar pop">
+          <span class="badge">Для компаний</span>
+          <h3>Старт</h3>
+          <div class="price">$20<small> /мес</small></div>
+          <div class="year">$200 /год</div>
+          <p>Компания, 1 магазин, все роли: директор, менеджер, монтажник</p>
+        </div>
+        <div class="tar">
+          <h3>Сеть</h3>
+          <div class="price">$50<small> /мес</small></div>
+          <div class="year">$500 /год</div>
+          <p>До 5 магазинов в одной компании</p>
+        </div>
+        <div class="tar">
+          <h3>Максимум</h3>
+          <div class="price">$90<small> /мес</small></div>
+          <div class="year">$900 /год</div>
+          <p>Больше 5 магазинов, без фактического верхнего лимита</p>
+        </div>
+      </div>
+      <div class="tariff-note">
+        <b>Оплата сейчас:</b> нажмите «Связаться и оплатить» в приложении и напишите нам в Telegram — подключим вручную. Автоматическая оплата картой появится после подключения bePaid.
+        Если монтажник вышел из магазина — его аккаунт становится «Соло», 5 дней на оплату. Замеры магазина остаются в магазине.
+      </div>
+    </div>
+  </section>
+
+  <hr class="ruler" aria-hidden="true">
+
+  <!-- 5. ПОДДЕРЖКА -->
+  <section id="support">
+    <div class="wrap">
+      <div class="support-box">
+        <div>
+          <h2>Вопросы? Мы на связи</h2>
+          <p>В официальном канале — инструкции, ответы на вопросы и новости. Там же — скачивание приложения. Написать нам можно прямо в канал: сообщение получит администратор.</p>
+        </div>
+        <div class="hero-actions">
+          <a class="btn" href="https://t.me/doormaster_app?direct" target="_blank" rel="noopener">
+            <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M9.04 15.9 8.9 19.2c.4 0 .57-.17.78-.37l1.87-1.79 3.88 2.84c.71.4 1.22.2 1.41-.65l2.56-12c.26-1.05-.38-1.46-1.08-1.2L3.35 11.4c-1.02.4-1 .97-.17 1.23l3.83 1.2 8.9-5.6c.42-.26.8-.12.48.14l-7.35 7.53Z"/></svg>
+            Написать в поддержку
+          </a>
+          <a class="btn ghost" href="https://t.me/doormaster_app" target="_blank" rel="noopener">Открыть канал</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<!-- 7. ПОДВАЛ -->
+<footer>
+  <div class="wrap">
+    <div class="cols">
+      <div>
+        <details>
+          <summary>Публичная оферта (проект)</summary>
+          <div class="body">
+            <p><b>1. Предмет.</b> Владелец сервиса предоставляет пользователю доступ к приложению DoorMaster по подписке (тарифы «Соло», «Старт», «Сеть», «Максимум»). Новым пользователям предоставляется пробный период 14 дней.</p>
+            <p><b>2. Оплата.</b> Подписка оплачивается за месяц или за год (год = 10 месяцев). После подключения автоматических платежей списание выполняется один раз в оплаченный период с привязанной карты; автопродление можно отменить в любой момент — доступ сохраняется до конца оплаченного периода.</p>
+            <p><b>3. Возврат.</b> Возврат средств физическим лицам выполняется в соответствии с законодательством о защите прав потребителей; по вопросам возврата пишите в канал поддержки.</p>
+            <p><b>4. Документ в доработке:</b> формулировка услуги согласуется с налоговым консультантом. Актуальная версия будет опубликована на этой странице.</p>
+          </div>
+        </details>
+        <details>
+          <summary>Обработка персональных данных</summary>
+          <div class="body">
+            <p>Сервис обрабатывает: имя, телефон, адрес электронной почты пользователя, а также данные замеров и фотографии объектов, внесённые пользователем.</p>
+            <p>Цели: работа сервиса (замеры, PDF-отчёты, заявки, сообщения внутри компании) и связь с пользователем. Данные хранятся на серверах облачного провайдера Supabase и не передаются третьим лицам, кроме случаев, предусмотренных законодательством.</p>
+            <p>Удаление аккаунта и данных — по запросу в канал поддержки.</p>
+          </div>
+        </details>
+      </div>
+      <div>
+        <details open>
+          <summary>Контакты и реквизиты</summary>
+          <div class="body requisites">
+            Канал поддержки: <a href="https://t.me/doormaster_app" target="_blank" rel="noopener">t.me/doormaster_app</a><br>
+            Самозанятый (плательщик НПД): Савони В.В.<br>
+            УНП: HA5516189<br>
+            Контакт для оферты: <a href="mailto:doormaster.vit@gmail.com">doormaster.vit@gmail.com</a>
+          </div>
+        </details>
+      </div>
+    </div>
+    <div class="bottom">© 2026 DoorMaster. Приложение для замерщиков межкомнатных дверей. Цены на странице указаны в USD, оплата — по курсу на день оплаты.</div>
+  </div>
+</footer>
+
+<script>
+(() => {
+  const fallbackApkUrl = 'https://github.com/vitklassic/DoorMaster-releases/releases/latest/download/DoorMaster-latest.apk';
+  const applyManifest = (manifest) => {
+    if (manifest.apkUrl) {
+      document.querySelectorAll('[data-apk-link]').forEach((link) => {
+        link.href = manifest.apkUrl;
+      });
+    }
+    if (manifest.version) {
+      document.querySelectorAll('[data-app-version]').forEach((label) => {
+        label.textContent = manifest.version;
+      });
+    }
+  };
+
+  fetch('/latest-version.json', { cache: 'no-store' })
+    .then((response) => {
+      if (!response.ok) throw new Error('Manifest unavailable');
+      return response.json();
+    })
+    .then(applyManifest)
+    .catch(() => applyManifest({ apkUrl: fallbackApkUrl, version: '1.0.8' }));
+})();
+</script>
+
+</body>
+</html>
