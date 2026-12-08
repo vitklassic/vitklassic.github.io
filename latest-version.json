@@ -1,6 +1,6 @@
 {
   "version": "1.0.8",
   "build": 9,
-  "apkUrl": "https://github.com/vitklassic/DoorMaster-releases/releases/latest/download/DoorMaster-latest.apk",
+  "apkUrl": "https://vitklassic.github.io/downloads/DoorMaster-latest.apk",
   "notes": "Добавлены автоматическая проверка обновлений, раздел «О приложении» и чипса «Ригель» в фурнитуре."
 }
