@@ -173,6 +173,44 @@ footer .bottom{color:oklch(0.60 0.02 75);font-size:13px}
   .nav-links a:not(.btn){display:none}
   section{padding:40px 0}
 }
+
+/* interactive feature cards */
+.feat.clickable{cursor:pointer;position:relative;
+  transition:border-color .15s ease-out,transform .15s ease-out}
+.feat.clickable:hover{border-color:var(--gold);transform:translateY(-2px)}
+.feat.clickable::after{
+  content:"посмотреть \2192";position:absolute;right:14px;bottom:12px;
+  color:var(--gold);font-size:12px;font-weight:700;letter-spacing:.04em;
+  opacity:0;transition:opacity .15s ease-out}
+.feat.clickable:hover::after,.feat.clickable:focus-visible::after{opacity:.9}
+@media (hover:none){.feat.clickable::after{opacity:.55}}
+
+/* feature walkthrough modal */
+.m-overlay{position:fixed;inset:0;z-index:100;display:none;align-items:center;justify-content:center;
+  padding:20px;background:oklch(0 0 0/.65);backdrop-filter:blur(4px)}
+.m-overlay.open{display:flex}
+.m-modal{background:var(--bg-2);border:1px solid var(--line);border-radius:20px;
+  width:100%;max-width:520px;max-height:calc(100dvh - 40px);overflow:auto;
+  padding:22px 22px 16px;position:relative}
+.m-close{position:absolute;top:8px;right:8px;background:none;border:0;color:var(--muted);
+  font-size:26px;line-height:1;cursor:pointer;padding:10px}
+.m-close:hover{color:var(--text)}
+.m-modal h3{font-size:19px;margin-bottom:4px;padding-right:44px}
+.m-sub{color:var(--muted);font-size:14px;margin-bottom:14px}
+.m-stage{background:var(--card);border:1px solid var(--line);border-radius:14px;overflow:hidden;display:flex;align-items:center;justify-content:center}
+.m-stage svg,.m-stage img,.m-stage video{display:block;max-width:100%;max-height:52dvh;height:auto;width:auto;animation:mIn .22s ease-out}
+@keyframes mIn{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+.m-cap{margin-top:12px;font-size:15px;min-height:3.1em}
+.m-nav{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:8px}
+.m-btn{background:var(--card);border:1px solid var(--line);color:var(--text);
+  border-radius:10px;min-width:44px;min-height:44px;font-size:18px;cursor:pointer;font-family:inherit}
+.m-btn:hover{border-color:var(--gold)}
+.m-dots{display:flex;gap:8px}
+.m-dot{width:10px;height:10px;border-radius:50%;background:var(--line);border:0;padding:0;cursor:pointer}
+.m-dot.on{background:var(--gold)}
+.m-count{color:var(--muted);font-size:13px;font-variant-numeric:tabular-nums}
+@media (max-width:400px){.m-cap{min-height:4.4em}}
+
 </style>
 </head>
 <body>
@@ -228,16 +266,16 @@ footer .bottom{color:oklch(0.60 0.02 75);font-size:13px}
       <h2 class="section-title">Что умеет DoorMaster</h2>
       <p class="section-sub">Всё, что раньше было в блокнотах, мессенджерах и Excel, — теперь в одном месте.</p>
       <div class="features">
-        <div class="feat"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M3 17 17 3l4 4L7 21l-4-4Z"/><path d="m8 12 1.5 1.5M11 9l1.5 1.5M14 6l1.5 1.5"/></svg><div><b>Замер в миллиметрах</b><span>Пошаговый мастер с подсказками на каждом шаге</span></div></div>
-        <div class="feat"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><rect x="5" y="3" width="14" height="18" rx="1"/><circle cx="15" cy="12" r="1.2" fill="currentColor" stroke="none"/></svg><div><b>Схема открывания</b><span>Тап по углам схемы — без чертежей и линеек</span></div></div>
-        <div class="feat"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 8h3l2-2.5h6L17 8h3v11H4V8Z"/><circle cx="12" cy="13" r="3.2"/></svg><div><b>Фотофиксация</b><span>Фото проёмов попадают сразу в отчёт</span></div></div>
-        <div class="feat"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3h8l4 4v14H6V3Z"/><path d="M14 3v4h4M9 12h6M9 16h6"/></svg><div><b>PDF-отчёт со схемами</b><span>Красивый документ клиенту в руки — одним тапом</span></div></div>
-        <div class="feat"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="8" cy="8" r="3"/><circle cx="16.5" cy="16.5" r="3"/><path d="M8 11v3a3 3 0 0 0 3 3h2.5"/></svg><div><b>Заявки и пул</b><span>Менеджер создаёт заявку — монтажник берёт её в работу</span></div></div>
-        <div class="feat"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 8h10l-3-3M17 16H7l3 3"/></svg><div><b>Передача замеров</b><span>Возврат на перемер, доработка копиями, история изменений</span></div></div>
-        <div class="feat"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a8 8 0 0 1-8 8H4l2-3a8 8 0 1 1 15-5Z"/></svg><div><b>Сообщения в компании</b><span>Обсуждение замера прямо в его карточке</span></div></div>
-        <div class="feat"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 10 12 4l8 6v10H4V10Z"/><path d="M10 20v-6h4v6"/></svg><div><b>Несколько магазинов</b><span>Одна компания — несколько магазинов, инвайт-коды сотрудникам</span></div></div>
-        <div class="feat"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-7-5.5-7-11a7 7 0 0 1 14 0c0 5.5-7 11-7 11Z"/><circle cx="12" cy="10" r="2.6"/></svg><div><b>GPS-точка и маршрут</b><span>Монтажник едет к проёму по навигатору одним тапом</span></div></div>
-        <div class="feat"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><rect x="3" y="6" width="18" height="13" rx="2"/><path d="M3 10h18M7 15h4"/></svg><div><b>Подписка от $5/мес</b><span>Для частного мастера; для компаний — от $20/мес</span></div></div>
+        <div class="feat clickable" data-feat="measure" role="button" tabindex="0" aria-haspopup="dialog"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M3 17 17 3l4 4L7 21l-4-4Z"/><path d="m8 12 1.5 1.5M11 9l1.5 1.5M14 6l1.5 1.5"/></svg><div><b>Замер в миллиметрах</b><span>Пошаговый мастер с подсказками на каждом шаге</span></div></div>
+        <div class="feat clickable" data-feat="scheme" role="button" tabindex="0" aria-haspopup="dialog"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><rect x="5" y="3" width="14" height="18" rx="1"/><circle cx="15" cy="12" r="1.2" fill="currentColor" stroke="none"/></svg><div><b>Схема открывания</b><span>Тап по углам схемы — без чертежей и линеек</span></div></div>
+        <div class="feat clickable" data-feat="photo" role="button" tabindex="0" aria-haspopup="dialog"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 8h3l2-2.5h6L17 8h3v11H4V8Z"/><circle cx="12" cy="13" r="3.2"/></svg><div><b>Фотофиксация</b><span>Фото проёмов попадают сразу в отчёт</span></div></div>
+        <div class="feat clickable" data-feat="pdf" role="button" tabindex="0" aria-haspopup="dialog"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3h8l4 4v14H6V3Z"/><path d="M14 3v4h4M9 12h6M9 16h6"/></svg><div><b>PDF-отчёт со схемами</b><span>Красивый документ клиенту в руки — одним тапом</span></div></div>
+        <div class="feat clickable" data-feat="jobs" role="button" tabindex="0" aria-haspopup="dialog"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="8" cy="8" r="3"/><circle cx="16.5" cy="16.5" r="3"/><path d="M8 11v3a3 3 0 0 0 3 3h2.5"/></svg><div><b>Заявки и пул</b><span>Менеджер создаёт заявку — монтажник берёт её в работу</span></div></div>
+        <div class="feat clickable" data-feat="transfer" role="button" tabindex="0" aria-haspopup="dialog"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 8h10l-3-3M17 16H7l3 3"/></svg><div><b>Передача замеров</b><span>Возврат на перемер, доработка копиями, история изменений</span></div></div>
+        <div class="feat clickable" data-feat="messages" role="button" tabindex="0" aria-haspopup="dialog"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a8 8 0 0 1-8 8H4l2-3a8 8 0 1 1 15-5Z"/></svg><div><b>Сообщения в компании</b><span>Обсуждение замера прямо в его карточке</span></div></div>
+        <div class="feat clickable" data-feat="shops" role="button" tabindex="0" aria-haspopup="dialog"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 10 12 4l8 6v10H4V10Z"/><path d="M10 20v-6h4v6"/></svg><div><b>Несколько магазинов</b><span>Одна компания — несколько магазинов, инвайт-коды сотрудникам</span></div></div>
+        <div class="feat clickable" data-feat="gps" role="button" tabindex="0" aria-haspopup="dialog"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-7-5.5-7-11a7 7 0 0 1 14 0c0 5.5-7 11-7 11Z"/><circle cx="12" cy="10" r="2.6"/></svg><div><b>GPS-точка и маршрут</b><span>Монтажник едет к проёму по навигатору одним тапом</span></div></div>
+        <div class="feat clickable" data-feat="subscription" role="button" tabindex="0" aria-haspopup="dialog"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><rect x="3" y="6" width="18" height="13" rx="2"/><path d="M3 10h18M7 15h4"/></svg><div><b>Подписка от $5/мес</b><span>Для частного мастера; для компаний — от $20/мес</span></div></div>
       </div>
     </div>
   </section>
@@ -369,6 +407,23 @@ footer .bottom{color:oklch(0.60 0.02 75);font-size:13px}
   </div>
 </footer>
 
+
+<div class="m-overlay" id="featModal" role="dialog" aria-modal="true" aria-labelledby="mTitle">
+  <div class="m-modal">
+    <button class="m-close" id="mClose" type="button" aria-label="Закрыть">&times;</button>
+    <h3 id="mTitle"></h3>
+    <div class="m-sub" id="mSub"></div>
+    <div class="m-stage" id="mStage"></div>
+    <div class="m-cap" id="mCap"></div>
+    <div class="m-nav">
+      <button class="m-btn" id="mPrev" type="button" aria-label="Предыдущий слайд">&#8592;</button>
+      <div class="m-dots" id="mDots"></div>
+      <div class="m-count" id="mCount"></div>
+      <button class="m-btn" id="mNext" type="button" aria-label="Следующий слайд">&#8594;</button>
+    </div>
+  </div>
+</div>
+
 <script>
 (() => {
   const fallbackApkUrl = 'https://vitklassic.github.io/downloads/DoorMaster-1.0.9.apk';
@@ -397,6 +452,237 @@ footer .bottom{color:oklch(0.60 0.02 75);font-size:13px}
     })
     .then(applyManifest)
     .catch(() => applyManifest({ apkUrl: fallbackApkUrl, version: '1.0.9', releaseDate: '09.12.2026' }));
+})();
+</script>
+
+
+<script>
+(() => {
+  const INK = '#f2eee4', MUT = '#c9c2b2', LINE = '#57503f', CARD = '#3a332a',
+        DEEP = '#241f1a', GOLD = '#d9b95c', BLUE = '#4a6fd6', BINK = '#eef1fb',
+        PAPER = '#f5f2ea', PINK = '#4a423a', PLINE = '#b3aa97', OK = '#8fc98f';
+
+  const T = (x, y, s, fill, a, w) => '<text x="' + x + '" y="' + y + '" font-family="Manrope,sans-serif" font-size="' + s + '" fill="' + fill + '"' + (a ? ' text-anchor="' + a + '"' : '') + (w ? ' font-weight="' + w + '"' : '') + '>';
+  const phone = (inner) => '<svg viewBox="0 0 320 560" xmlns="http://www.w3.org/2000/svg" role="img"><rect width="320" height="560" fill="#1c1815"/><rect x="8" y="8" width="304" height="544" rx="28" fill="' + DEEP + '" stroke="' + LINE + '"/><rect x="120" y="16" width="80" height="9" rx="4.5" fill="' + LINE + '"/>' + inner + '</svg>';
+
+  // схематичные слайды для функций, недоступных в тестовом аккаунте
+  const svgPdfSend = phone(
+    '<rect x="60" y="90" width="200" height="240" rx="8" fill="' + PAPER + '"/>' +
+    T(160, 126, 15, PINK, 'middle', '700') + 'Отчёт по замеру</text>' +
+    '<rect x="84" y="150" width="152" height="10" rx="5" fill="#ddd6c6"/>' +
+    '<rect x="84" y="172" width="120" height="10" rx="5" fill="#ddd6c6"/>' +
+    '<rect x="84" y="200" width="152" height="70" rx="4" fill="none" stroke="' + PLINE + '"/>' +
+    '<rect x="84" y="288" width="90" height="10" rx="5" fill="#ddd6c6"/>' +
+    '<circle cx="214" cy="86" r="16" fill="' + OK + '"/>' +
+    '<path d="M207 86 L212 91 L221 79" stroke="#fff" stroke-width="2.6" fill="none"/>' +
+    T(160, 366, 14, INK, 'middle') + 'Отправлено клиенту</text>' +
+    '<rect x="24" y="392" width="272" height="46" rx="12" fill="' + CARD + '" stroke="' + LINE + '"/>' +
+    T(160, 421, 15, INK, 'middle', '700') + 'Поделиться ещё раз</text>');
+
+  const svgMessages = phone(
+    T(24, 62, 16, INK, '', 700) + 'Замер · Тавлая 67/68</text>' +
+    '<rect x="24" y="84" width="190" height="56" rx="14" fill="' + CARD + '" stroke="' + LINE + '"/>' +
+    T(38, 108, 13, INK) + 'Клиент просит перенести</text>' +
+    T(38, 126, 13, INK) + 'на субботу</text>' +
+    T(296, 162, 11, MUT, 'end') + 'менеджер · 10:24</text>' +
+    '<rect x="106" y="176" width="190" height="38" rx="14" fill="' + BLUE + '"/>' +
+    T(120, 200, 13, BINK) + 'Принял, переношу замер</text>' +
+    T(24, 240, 11, MUT) + 'монтажник · 10:26</text>' +
+    '<rect x="24" y="256" width="210" height="56" rx="14" fill="' + CARD + '" stroke="' + LINE + '"/>' +
+    T(38, 280, 13, INK) + 'Фото проёма во вложениях,</text>' +
+    T(38, 298, 13, INK) + 'проверьте размеры</text>' +
+    T(296, 330, 11, MUT, 'end') + 'менеджер · 10:31</text>' +
+    '<rect x="24" y="470" width="230" height="46" rx="12" fill="' + CARD + '" stroke="' + LINE + '"/>' +
+    T(40, 499, 14, MUT) + 'Написать сообщение…</text>' +
+    '<circle cx="282" cy="493" r="20" fill="' + BLUE + '"/>' +
+    '<path d="M274 493 L289 493 M283 486 L290 493 L283 500" stroke="' + BINK + '" stroke-width="2.2" fill="none"/>');
+
+  const svgShops = phone(
+    T(24, 62, 16, INK, '', 700) + 'Мебель-Плюс</text>' +
+    T(24, 84, 12, MUT) + 'компания · 2 магазина</text>' +
+    '<rect x="24" y="104" width="272" height="64" rx="12" fill="' + CARD + '" stroke="' + GOLD + '"/>' +
+    T(40, 130, 15, INK, '', 700) + 'Центр</text>' +
+    T(40, 152, 12, MUT) + 'ул. Главная, 1 · 12 сотрудников</text>' +
+    T(280, 140, 12, GOLD, 'end') + 'основной</text>' +
+    '<rect x="24" y="180" width="272" height="64" rx="12" fill="' + CARD + '" stroke="' + LINE + '"/>' +
+    T(40, 206, 15, INK, '', 700) + 'Север</text>' +
+    T(40, 228, 12, MUT) + 'ул. Заводская, 7 · 4 сотрудника</text>' +
+    '<rect x="24" y="268" width="272" height="88" rx="12" fill="' + CARD + '" stroke="' + LINE + '"/>' +
+    T(40, 294, 14, INK, '', 700) + 'Инвайт-код для сотрудника</text>' +
+    '<rect x="40" y="306" width="150" height="34" rx="8" fill="' + DEEP + '" stroke="' + LINE + '"/>' +
+    T(115, 329, 15, GOLD, 'middle', '700') + 'DM-4F8K2</text>' +
+    '<rect x="202" y="306" width="78" height="34" rx="8" fill="' + BLUE + '"/>' +
+    T(241, 329, 13, BINK, 'middle', '700') + 'Копировать</text>');
+
+  const svgSubscription = phone(
+    T(24, 62, 16, INK, '', 700) + 'Тарифы DoorMaster</text>' +
+    [['Соло', '$5', 'частный мастер'], ['Старт', '$20', '1 магазин'], ['Сеть', '$50', 'до 5 магазинов'], ['Максимум', '$90', 'без лимита']].map((r, i) => {
+      const y = 84 + i * 76;
+      return '<rect x="24" y="' + y + '" width="272" height="64" rx="12" fill="' + (i === 1 ? CARD : CARD) + '" stroke="' + (i === 1 ? GOLD : LINE) + '"' + (i === 1 ? ' stroke-width="1.6"' : '') + '/>' +
+        T(40, y + 26, 15, INK, '', 700) + r[0] + '</text>' +
+        T(40, y + 48, 12, MUT) + r[2] + '</text>' +
+        T(280, y + 38, 18, i === 1 ? GOLD : INK, 'end', '700') + r[1] + '</text>';
+    }).join('') +
+    '<rect x="24" y="400" width="272" height="46" rx="12" fill="' + BLUE + '"/>' +
+    T(160, 429, 15, BINK, 'middle', '700') + '14 дней бесплатно</text>');
+
+  const A = 'assets/feat/';
+  const FEATURES = {
+    measure: {
+      title: 'Замер в миллиметрах',
+      sub: 'Пошаговый мастер: приложение само подскажет, что и где мерить.',
+      slides: [
+        { video: A + 'clip-measure.mp4', cap: 'Мастер замера шаг за шагом: помещение, тип двери, размеры — всё в миллиметрах.' },
+        { img: A + 'measure-1.jpg', cap: 'Высота, ширина, толщина стены — в миллиметрах. Кнопка «Просчитать» сразу считает доборы и пороги.' },
+        { img: A + 'measure-2.jpg', cap: 'Лимиты настраиваются под ваши двери: приложение само проверит размеры и покажет «Проём ок».' },
+      ],
+    },
+    scheme: {
+      title: 'Схема открывания',
+      sub: 'Тап по углам схемы — без чертежей и линеек.',
+      slides: [
+        { img: A + 'scheme-1.jpg', cap: 'Схема проёма вид со стороны коридора: один тап по углу — и направление открывания выбрано.' },
+        { img: A + 'scheme-2.jpg', cap: 'Подсказка прямо на экране напомнит, как читать схему. Чертежи и линейки не нужны.' },
+      ],
+    },
+    photo: {
+      title: 'Фотофиксация',
+      sub: 'Фото проёмов попадают сразу в отчёт.',
+      slides: [
+        { img: A + 'photo-1.jpg', cap: 'Шаг «Фото и примечание»: снимок проёма и заметка монтажнику — в одном месте.' },
+        { img: A + 'photo-2.jpg', cap: 'К замеру прикрепляются фото листа или PDF — их видит вся команда, которая работает с замером.' },
+      ],
+    },
+    pdf: {
+      title: 'PDF-отчёт со схемами',
+      sub: 'Красивый документ клиенту в руки — одним тапом.',
+      slides: [
+        { img: A + 'pdf-1.jpg', cap: 'Настоящий документ из приложения: проёмы, размеры в миллиметрах, схемы открывания.' },
+        { svg: svgPdfSend, cap: 'Отправьте отчёт клиенту прямо из приложения — по мессенджеру или почте.' },
+      ],
+    },
+    jobs: {
+      title: 'Заявки и пул',
+      sub: 'Менеджер создаёт заявку — монтажник берёт её в работу.',
+      slides: [
+        { video: A + 'clip-jobs.mp4', cap: 'Менеджер назначает замер — монтажник видит заявку и принимает её одним тапом.' },
+        { img: A + 'jobs-1.jpg', cap: 'Все монтажи по статусам: к монтажу, пул города, недоделанные, завершённые.' },
+      ],
+    },
+    transfer: {
+      title: 'Передача замеров',
+      sub: 'Возврат на перемер, доработка копиями, история изменений.',
+      slides: [
+        { img: A + 'transfer-1.jpg', cap: 'Передайте замер менеджеру или монтажнику прямо из карточки — в два тапа.' },
+        { img: A + 'transfer-2.jpg', cap: 'Оригинал замера неизменен: правка проёма создаст копию, а оригинал сохранится.' },
+      ],
+    },
+    messages: {
+      title: 'Сообщения в компании',
+      sub: 'Обсуждение замера прямо в его карточке.',
+      slides: [
+        { svg: svgMessages, cap: 'Обсуждение замера — в его карточке. Больше никаких чатов, где теряются важные детали.' },
+      ],
+    },
+    shops: {
+      title: 'Несколько магазинов',
+      sub: 'Одна компания — несколько магазинов, инвайт-коды сотрудникам.',
+      slides: [
+        { svg: svgShops, cap: 'Одна компания — несколько магазинов. Сотрудник вступает по инвайт-коду за минуту.' },
+      ],
+    },
+    gps: {
+      title: 'GPS-точка и маршрут',
+      sub: 'Монтажник едет к проёму по навигатору одним тапом.',
+      slides: [
+        { video: A + 'clip-gps.mp4', cap: 'GPS-точка объекта сохраняется в замере — маршрут открывается одним тапом.' },
+        { img: A + 'gps-1.jpg', cap: 'Кнопка «Запомнить место» фиксирует точку объекта в карточке замера.' },
+      ],
+    },
+    subscription: {
+      title: 'Подписка от $5/мес',
+      sub: 'Для частного мастера; для компаний — от $20/мес.',
+      slides: [
+        { svg: svgSubscription, cap: 'Тарифы: Соло $5, Старт $20, Сеть $50, Максимум $90 в месяц. Первые 14 дней — бесплатно.' },
+      ],
+    },
+  };
+
+  const overlay = document.getElementById('featModal');
+  const elTitle = document.getElementById('mTitle');
+  const elSub = document.getElementById('mSub');
+  const elStage = document.getElementById('mStage');
+  const elCap = document.getElementById('mCap');
+  const elDots = document.getElementById('mDots');
+  const elCount = document.getElementById('mCount');
+  let current = null, index = 0, lastFocus = null;
+
+  const render = () => {
+    const feat = FEATURES[current];
+    const slide = feat.slides[index];
+    if (slide.video) {
+      elStage.innerHTML = '<video src="' + slide.video + '" muted loop autoplay playsinline></video>';
+    } else if (slide.img) {
+      elStage.innerHTML = '<img src="' + slide.img + '" alt="' + feat.title + ' — скриншот приложения" loading="lazy">';
+    } else {
+      elStage.innerHTML = slide.svg;
+    }
+    elCap.textContent = slide.cap;
+    elCount.textContent = (index + 1) + ' / ' + feat.slides.length;
+    elDots.innerHTML = feat.slides.map((s, i) =>
+      '<button class="m-dot' + (i === index ? ' on' : '') + '" type="button" data-i="' + i + '" aria-label="Слайд ' + (i + 1) + '"></button>').join('');
+  };
+
+  const stopMedia = () => { elStage.innerHTML = ''; };
+
+  const open = (key, trigger) => {
+    current = key; index = 0; lastFocus = trigger;
+    const feat = FEATURES[key];
+    elTitle.textContent = feat.title;
+    elSub.textContent = feat.sub;
+    render();
+    overlay.classList.add('open');
+    document.body.style.overflow = 'hidden';
+    document.getElementById('mClose').focus();
+  };
+
+  const close = () => {
+    overlay.classList.remove('open');
+    document.body.style.overflow = '';
+    current = null;
+    stopMedia();
+    if (lastFocus) lastFocus.focus();
+  };
+
+  const step = (d) => {
+    const n = FEATURES[current].slides.length;
+    index = (index + d + n) % n;
+    render();
+  };
+
+  document.querySelectorAll('.feat.clickable').forEach((card) => {
+    const key = card.dataset.feat;
+    card.setAttribute('aria-label', card.querySelector('b').textContent + ' — посмотреть подробнее');
+    card.addEventListener('click', () => open(key, card));
+    card.addEventListener('keydown', (e) => {
+      if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); open(key, card); }
+    });
+  });
+
+  document.getElementById('mClose').addEventListener('click', close);
+  document.getElementById('mPrev').addEventListener('click', () => step(-1));
+  document.getElementById('mNext').addEventListener('click', () => step(1));
+  elDots.addEventListener('click', (e) => {
+    const b = e.target.closest('.m-dot');
+    if (b) { index = Number(b.dataset.i); render(); }
+  });
+  overlay.addEventListener('click', (e) => { if (e.target === overlay) close(); });
+  document.addEventListener('keydown', (e) => {
+    if (!current) return;
+    if (e.key === 'Escape') close();
+    else if (e.key === 'ArrowLeft') step(-1);
+    else if (e.key === 'ArrowRight') step(1);
+  });
 })();
 </script>
 
