@@ -187,7 +187,7 @@ footer .bottom{color:oklch(0.60 0.02 75);font-size:13px}
       <a href="#features">Возможности</a>
       <a href="#tariffs">Тарифы</a>
       <a href="#support" class="hide-m">Поддержка</a>
-      <a class="btn small" data-apk-link href="https://vitklassic.github.io/downloads/DoorMaster-latest.apk" target="_blank" rel="noopener">Скачать</a>
+      <a class="btn small" data-apk-link href="https://vitklassic.github.io/downloads/DoorMaster-1.0.9.apk" target="_blank" rel="noopener">Скачать</a>
     </nav>
   </div>
 </header>
@@ -202,7 +202,7 @@ footer .bottom{color:oklch(0.60 0.02 75);font-size:13px}
         <h1>Замеры дверей <span class="accent">без бумажек</span></h1>
         <p class="lead">Для компаний, продающих межкомнатные двери, и для частных замерщиков. Заявки, замеры, схемы, фото и PDF-отчёты — в одном приложении на телефоне и компьютере.</p>
         <div class="hero-actions">
-          <a class="btn" data-apk-link href="https://vitklassic.github.io/downloads/DoorMaster-latest.apk" target="_blank" rel="noopener">
+          <a class="btn" data-apk-link href="https://vitklassic.github.io/downloads/DoorMaster-1.0.9.apk" target="_blank" rel="noopener">
             <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 3a1 1 0 0 1 1 1v9.6l3.3-3.3a1 1 0 1 1 1.4 1.4l-5 5a1 1 0 0 1-1.4 0l-5-5a1 1 0 0 1 1.4-1.4L11 13.6V4a1 1 0 0 1 1-1ZM5 19a1 1 0 0 1 1-1h12a1 1 0 1 1 0 2H6a1 1 0 0 1-1-1Z"/></svg>
             Скачать для Android
           </a>
@@ -213,7 +213,9 @@ footer .bottom{color:oklch(0.60 0.02 75);font-size:13px}
       <div class="hero-card">
         <img src="assets/app-icon.png" alt="Иконка приложения DoorMaster">
         <strong>DoorMaster</strong>
-        <div class="ver">Версия <span data-app-version>1.0.8</span> · Android и компьютер · триал 14 дней бесплатно</div>
+        <div class="ver">Версия <span data-app-version>1.0.9</span></div>
+        <div class="ver">Дата выпуска: <span data-app-release-date>09.12.2026</span></div>
+        <div class="ver">Android и компьютер · триал 14 дней бесплатно</div>
       </div>
     </div>
   </section>
@@ -369,7 +371,7 @@ footer .bottom{color:oklch(0.60 0.02 75);font-size:13px}
 
 <script>
 (() => {
-  const fallbackApkUrl = 'https://vitklassic.github.io/downloads/DoorMaster-latest.apk';
+  const fallbackApkUrl = 'https://vitklassic.github.io/downloads/DoorMaster-1.0.9.apk';
   const applyManifest = (manifest) => {
     if (manifest.apkUrl) {
       document.querySelectorAll('[data-apk-link]').forEach((link) => {
@@ -381,6 +383,11 @@ footer .bottom{color:oklch(0.60 0.02 75);font-size:13px}
         label.textContent = manifest.version;
       });
     }
+    if (manifest.releaseDate) {
+      document.querySelectorAll('[data-app-release-date]').forEach((label) => {
+        label.textContent = manifest.releaseDate;
+      });
+    }
   };
 
   fetch('/latest-version.json', { cache: 'no-store' })
@@ -389,7 +396,7 @@ footer .bottom{color:oklch(0.60 0.02 75);font-size:13px}
       return response.json();
     })
     .then(applyManifest)
-    .catch(() => applyManifest({ apkUrl: fallbackApkUrl, version: '1.0.8' }));
+    .catch(() => applyManifest({ apkUrl: fallbackApkUrl, version: '1.0.9', releaseDate: '09.12.2026' }));
 })();
 </script>
 
