@@ -1,7 +1,7 @@
 {
-    "version":  "1.1.7",
-    "build":  18,
-    "apkUrl":  "https://vitklassic.github.io/downloads/DoorMaster-1.1.7.apk",
+    "version":  "1.1.8",
+    "build":  19,
+    "apkUrl":  "https://vitklassic.github.io/downloads/DoorMaster-1.1.8.apk",
     "releaseDate":  "18.12.2026",
-    "notes":  "Детализация расчёта монтажа по проёмам: кнопка «Из чего сделан расчёт», PDF можно отправить или прикрепить к замеру. Форма замера без поля «Название». Режим «Открывание неизвестно» с пометкой в PDF."
+    "notes":  "Исправлены входной портал 2,5/3, пометки нестандарта, варианты раздвижных дверей и PDF."
 }
